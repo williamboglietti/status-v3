@@ -11,14 +11,14 @@
     "repository": "cachethq/core"
   },
   "dependency_checked_on": "2026-12-03",
-  "fingerprint": "90f1d09d6a64c06d1abb128f5efe096ad99b304fdb9926b248e969692b7278af",
+  "fingerprint": "2fa1923a18e829b24b5a39d816b8a841a2a47f85bd5d93e5dcb5d7e6b5870ab0",
   "images": {
     "composer": {
       "digest": "sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365",
       "tag": "composer:2"
     },
     "frankenphp": {
-      "digest": "sha256:7dfebdddf5f92d0edfceb6905c9fc88e82906639eb5e14644b8851a416da90a9",
+      "digest": "sha256:c5f78847952eddfc79cb9bad26068f0a8c10fa2064e87e3fd301c07689b8c22e",
       "tag": "dunglas/frankenphp:1-php8.4-bookworm"
     }
   },
