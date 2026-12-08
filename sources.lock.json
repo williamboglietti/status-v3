@@ -4,17 +4,17 @@
     "commit": "9de56b67a50e50314bf0d49ed0d3c260380fcfa9",
     "repository": "cachethq/cachet"
   },
-  "composer_lock_sha256": "2c87cbc4f51fa2f48b8928828c1743fd349e0074d97405f88f19f11f377fef5d",
+  "composer_lock_sha256": "11c671a42733f55e4d1891c3f8ff50ec0cb36eb2fa7318513bdd7e0f155a052b",
   "core": {
     "branch": "main",
     "commit": "ed4fe56f2c2c9321347781294938a438ad0849a5",
     "repository": "cachethq/core"
   },
-  "dependency_checked_on": "2026-12-07",
-  "fingerprint": "9e64b247357a491ed23d751df5e2b49ff92618266f3dc40aa0eb270b2ed7cbab",
+  "dependency_checked_on": "2026-12-08",
+  "fingerprint": "bcba3097cb29daa97483814d7935233223eae76203fc381d49b49b9ea563a956",
   "images": {
     "composer": {
-      "digest": "sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365",
+      "digest": "sha256:0d5c7e7dc824be1e413e2fd694dd2abd5ceaab9be954c1abbaed8eb3c3c0c3ae",
       "tag": "composer:2"
     },
     "frankenphp": {
