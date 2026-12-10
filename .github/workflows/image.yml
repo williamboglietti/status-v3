@@ -284,6 +284,7 @@ jobs:
           scanners: vuln
           vuln-type: os,library
           severity: HIGH,CRITICAL
+          ignore-unfixed: false
           format: json
           output: trivy-high.json
           exit-code: '0'
@@ -305,15 +306,23 @@ jobs:
               print(f"::error::Rapport Trivy illisible : {error}")
               sys.exit(1)
 
+          if not isinstance(report, dict) or report.get("SchemaVersion") != 2:
+              sys.exit("::error::Format de rapport Trivy inattendu.")
+          results = report.get("Results")
+          if results is not None and not isinstance(results, list):
+              sys.exit("::error::Résultats Trivy invalides.")
+
           rows = set()
-          for result in report.get("Results") or []:
+          for result in results or []:
               for vuln in result.get("Vulnerabilities") or []:
                   if vuln.get("Severity") in ("HIGH", "CRITICAL") and not vuln.get("FixedVersion"):
                       rows.add((vuln["Severity"], vuln.get("PkgName", "?"), vuln["VulnerabilityID"], vuln.get("InstalledVersion", "?")))
-          rows = sorted(rows, key=lambda row: (row[0] != "CRITICAL", row[1], row[2]))
+          rows = sorted(rows, key=lambda row: (row[0] != "CRITICAL", row[1], row[2], row[3]))
 
           for severity, package, cve, version in rows:
-              print(f"::warning title=HIGH/CRITICAL sans correctif::{cve} ({severity}) dans {package} {version} : aucun correctif disponible")
+              message = f"{cve} ({severity}) dans {package} {version} : aucun correctif disponible"
+              escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              print(f"::warning title=HIGH/CRITICAL sans correctif::{escaped}")
 
           lines = [f"### HIGH/CRITICAL sans correctif : {len(rows)}", ""]
           if rows:
@@ -325,7 +334,7 @@ jobs:
           if summary:
               with open(summary, "a", encoding="utf-8") as handle:
                   handle.write("\n".join(lines) + "\n")
-          print(f"{len(rows)} HIGH/CRITICAL sans correctif : avertissement, publication non bloquée.")
+          print(f"{len(rows)} HIGH/CRITICAL sans correctif signalées.")
           PY
 
       - name: Reject fixable HIGH and CRITICAL image vulnerabilities

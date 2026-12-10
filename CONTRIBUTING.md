@@ -94,10 +94,11 @@ résout les dépendances Composer quotidiennement et reconstruit sans cache
 chaque semaine ISO UTC. Un lancement manuel demande également une validation.
 
 Le workflow vérifie les installations SQLite, PostgreSQL, MySQL et MariaDB,
-les rôles et le fichier Compose. `composer audit` et Trivy bloquent les
-vulnérabilités selon les critères définis dans le workflow. Les locks ne sont
-enregistrés qu'après réussite des deux architectures et si `main` n'a pas
-changé pendant les tests.
+les rôles et le fichier Compose. `composer audit` contrôle les dépendances PHP.
+Trivy signale les vulnérabilités `HIGH` et `CRITICAL` sans correctif dans le
+résumé du job. Les vulnérabilités `HIGH` et `CRITICAL` corrigibles bloquent la
+validation. Les locks ne sont enregistrés qu'après réussite des deux
+architectures et si `main` n'a pas changé pendant les tests.
 
 Les pull requests utilisent `checks.yml` et la partie build/test de `image.yml` ;
 elles ne reçoivent aucun identifiant GHCR. Le workflow d'image construit des
