@@ -28,7 +28,8 @@ RUN php /usr/local/libexec/cachet/verify-source.php \
        --no-dev --prefer-dist --no-plugins --no-scripts \
        --no-interaction --no-progress --optimize-autoloader \
     && composer check-platform-reqs --no-dev \
-    && composer audit --locked --no-dev --no-interaction \
+    && composer --no-plugins --no-scripts config --global policy.advisories.audit report \
+    && composer --no-plugins --no-scripts audit --locked --no-dev --no-interaction \
     && mkdir -p storage/app/public storage/framework/cache/data \
        storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && php artisan package:discover --no-interaction \

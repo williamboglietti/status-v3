@@ -94,9 +94,11 @@ résout les dépendances Composer quotidiennement et reconstruit sans cache
 chaque semaine ISO UTC. Un lancement manuel demande également une validation.
 
 Le workflow vérifie les installations SQLite, PostgreSQL, MySQL et MariaDB,
-les rôles et le fichier Compose. `composer audit` contrôle les dépendances PHP.
-Trivy signale les vulnérabilités `HIGH` et `CRITICAL` sans correctif dans le
-résumé du job. Les vulnérabilités `HIGH` et `CRITICAL` corrigibles bloquent la
+les rôles et le fichier Compose. La recette suit les contraintes Composer de
+Cachet. Les avis de sécurité Composer sont affichés dans les journaux du build.
+Trivy signale les vulnérabilités `HIGH` et `CRITICAL` dans le résumé du job,
+avec la version corrigée lorsqu'elle est connue. Ces signalements sont
+informatifs. Les erreurs d'audit, de scan, de build et de tests bloquent la
 validation. Les locks ne sont enregistrés qu'après réussite des deux
 architectures et si `main` n'a pas changé pendant les tests.
 

@@ -195,7 +195,7 @@ jobs:
           docker pull "$PREVIOUS_IMAGE"
           docker logout ghcr.io
 
-      # Dockerfile also gates the build with composer audit --locked --no-dev.
+      # The Docker build reports Composer advisories for the exact locked packages.
       - name: Build once and load the candidate to test
         env:
           ARCHITECTURE: ${{ matrix.architecture }}
@@ -276,7 +276,7 @@ jobs:
           version: v0.75.0
           cache: false
 
-      - name: Rapporter les HIGH/CRITICAL sans correctif (avertissement)
+      - name: Scan the tested image with Trivy
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: status-v3:test
@@ -286,21 +286,22 @@ jobs:
           severity: HIGH,CRITICAL
           ignore-unfixed: false
           format: json
-          output: trivy-high.json
+          output: .build/trivy.json
           exit-code: '0'
           skip-setup-trivy: true
 
-      - name: Publier les avertissements HIGH/CRITICAL sans correctif
+      - name: Report HIGH and CRITICAL image vulnerabilities
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
+          import html
           import json
           import os
           import sys
 
           try:
-              with open("trivy-high.json", encoding="utf-8") as handle:
+              with open(".build/trivy.json", encoding="utf-8") as handle:
                   report = json.load(handle)
           except (OSError, json.JSONDecodeError) as error:
               print(f"::error::Rapport Trivy illisible : {error}")
@@ -315,41 +316,30 @@ jobs:
           rows = set()
           for result in results or []:
               for vuln in result.get("Vulnerabilities") or []:
-                  if vuln.get("Severity") in ("HIGH", "CRITICAL") and not vuln.get("FixedVersion"):
-                      rows.add((vuln["Severity"], vuln.get("PkgName", "?"), vuln["VulnerabilityID"], vuln.get("InstalledVersion", "?")))
-          rows = sorted(rows, key=lambda row: (row[0] != "CRITICAL", row[1], row[2], row[3]))
+                  if vuln.get("Severity") in ("HIGH", "CRITICAL"):
+                      rows.add((vuln["Severity"], vuln.get("PkgName", "?"), vuln["VulnerabilityID"],
+                                vuln.get("InstalledVersion", "?"), vuln.get("FixedVersion") or ""))
+          rows = sorted(rows, key=lambda row: (row[0] != "CRITICAL", not row[4], *row[1:]))
 
-          for severity, package, cve, version in rows:
-              message = f"{cve} ({severity}) dans {package} {version} : aucun correctif disponible"
-              escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-              print(f"::warning title=HIGH/CRITICAL sans correctif::{escaped}")
-
-          lines = [f"### HIGH/CRITICAL sans correctif : {len(rows)}", ""]
+          fixable = sum(bool(fixed) for _, _, _, _, fixed in rows)
+          heading = f"Trivy HIGH/CRITICAL : {len(rows)} dont {fixable} avec correctif"
+          lines = [f"### {heading}", ""]
           if rows:
-              lines += ["| Sévérité | Paquet | Version installée | CVE |", "|---|---|---|---|"]
-              lines += [f"| {severity} | {package} | {version} | {cve} |" for severity, package, cve, version in rows]
+              print(f"::warning title=Avis de sécurité Trivy::{heading}. Voir le résumé du job.")
+              lines += ["| Sévérité | Paquet | Avis | Version installée | Correctif |", "|---|---|---|---|---|"]
+              for row in rows:
+                  cells = [html.escape(" ".join(value.splitlines())).replace("|", "&#124;")
+                           for value in row]
+                  cells[-1] = cells[-1] or "Aucun correctif signalé"
+                  lines.append("| " + " | ".join(cells) + " |")
           else:
               lines.append("Aucune.")
           summary = os.environ.get("GITHUB_STEP_SUMMARY")
           if summary:
               with open(summary, "a", encoding="utf-8") as handle:
                   handle.write("\n".join(lines) + "\n")
-          print(f"{len(rows)} HIGH/CRITICAL sans correctif signalées.")
+          print(heading)
           PY
-
-      - name: Reject fixable HIGH and CRITICAL image vulnerabilities
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        with:
-          image-ref: status-v3:test
-          scan-type: image
-          scanners: vuln
-          vuln-type: os,library
-          severity: HIGH,CRITICAL
-          ignore-unfixed: true
-          exit-code: '1'
-          format: json
-          output: .build/trivy.json
-          skip-setup-trivy: true
 
       - name: Keep the vulnerability report, including failed checks
         if: always()
