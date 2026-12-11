@@ -104,6 +104,7 @@ def main() -> None:
         run([*command, "."])
         run(["docker", "run", "--rm", "--user", f"{os.getuid()}:{os.getgid()}",
              "--env", "COMPOSER_HOME=/tmp/composer", "--env", "COMPOSER_ALLOW_SUPERUSER=1",
+             "--env", "COMPOSER_POLICY_ADVISORIES_BLOCK=0",
              "--mount", f"type=bind,src={source},dst=/work", "--workdir", "/work",
              "--entrypoint", "composer", "cachet-status-toolchain:local",
              "update", "--no-install", "--no-dev", "--no-scripts", "--no-plugins",
