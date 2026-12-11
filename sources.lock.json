@@ -4,17 +4,17 @@
     "commit": "9de56b67a50e50314bf0d49ed0d3c260380fcfa9",
     "repository": "cachethq/cachet"
   },
-  "composer_lock_sha256": "48777114bd44d85c56b2f4b5e8d08783d74f9339625dad758acc998888236ac7",
+  "composer_lock_sha256": "286be199172de63c3b3cd6bcdd5a0fde86ec0c4f1d016ac49126a44920cd72d7",
   "core": {
     "branch": "main",
     "commit": "ed4fe56f2c2c9321347781294938a438ad0849a5",
     "repository": "cachethq/core"
   },
-  "dependency_checked_on": "2026-12-09",
-  "fingerprint": "ad9f33b1d6123dd1987b9697194680e2701433b882cea2a98cbd61efb8cb2f13",
+  "dependency_checked_on": "2026-12-11",
+  "fingerprint": "dc1db4f9b3b4cac9220779f0d468c29533d2eaac2dc390430faa2f17179356d8",
   "images": {
     "composer": {
-      "digest": "sha256:faffbcaa22e8687143d4d26d474105f78a9ab13cd2835e3292b52d2768d75e50",
+      "digest": "sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f",
       "tag": "composer:2"
     },
     "frankenphp": {
@@ -23,6 +23,6 @@
     }
   },
   "os_rebuild_week": "2026-W50",
-  "recipe_sha256": "d74647da22fd99a7c680042e0535110d177d8bb690cd062b09329af0e671899d",
+  "recipe_sha256": "1c6478746f21c5e02e0d5d736940d35da83fd0611f64660b22841b4f480d4ad6",
   "schema_version": 1
 }
