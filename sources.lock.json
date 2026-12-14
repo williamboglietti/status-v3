@@ -4,14 +4,14 @@
     "commit": "9de56b67a50e50314bf0d49ed0d3c260380fcfa9",
     "repository": "cachethq/cachet"
   },
-  "composer_lock_sha256": "f3bfa2aab731ad726d09355f62c5226daf95f1314bb9fe8233c44babf76a910a",
+  "composer_lock_sha256": "ddb9f21e6c3ffbdc7a6d3296a751c9df8397da02fbdbdcf4eb10c16e76d7d101",
   "core": {
     "branch": "main",
     "commit": "ed4fe56f2c2c9321347781294938a438ad0849a5",
     "repository": "cachethq/core"
   },
-  "dependency_checked_on": "2026-12-12",
-  "fingerprint": "a39c826ad7626a7077b267a85e03dc6c5e0239573549dc48b6c8099827a5a1c9",
+  "dependency_checked_on": "2026-12-14",
+  "fingerprint": "5ae7fea01da6e5be0370d0dfe0885e460b684e5485b643946c1b3744510d21a6",
   "images": {
     "composer": {
       "digest": "sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f",
@@ -22,7 +22,7 @@
       "tag": "dunglas/frankenphp:1-php8.4-bookworm"
     }
   },
-  "os_rebuild_week": "2026-W50",
+  "os_rebuild_week": "2026-W51",
   "recipe_sha256": "1c6478746f21c5e02e0d5d736940d35da83fd0611f64660b22841b4f480d4ad6",
   "schema_version": 1
 }
