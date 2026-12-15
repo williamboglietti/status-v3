@@ -4,17 +4,17 @@
     "commit": "9de56b67a50e50314bf0d49ed0d3c260380fcfa9",
     "repository": "cachethq/cachet"
   },
-  "composer_lock_sha256": "519f00dd170fc8888e0068d508cb38848b41e1f3031ca5269ea82be0fb136ed6",
+  "composer_lock_sha256": "848162ce05010fd8b2d4025f4e7e65c3fbebc0d6837e3c55be8919610dd9a091",
   "core": {
     "branch": "main",
-    "commit": "ed4fe56f2c2c9321347781294938a438ad0849a5",
+    "commit": "fb0fb1b25944cd1c5d43ac5d954f75ffac96994d",
     "repository": "cachethq/core"
   },
-  "dependency_checked_on": "2026-12-14",
-  "fingerprint": "044521f28f922f2d7f59223f2ae7cc8db16b4ff7bfb0ab88927649bd2528a1c5",
+  "dependency_checked_on": "2026-12-15",
+  "fingerprint": "1e970b15de2448b064d8f21e8f6e3f3e38741d67a07de9989931bdc19fc67514",
   "images": {
     "composer": {
-      "digest": "sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f",
+      "digest": "sha256:72b7358043c66f61f85234610172b9878ba503d9a88c208a9cf7875cb3d9381c",
       "tag": "composer:2"
     },
     "frankenphp": {
