@@ -2827,16 +2827,16 @@
         },
         {
             "name": "kirschbaum-development/eloquent-power-joins",
-            "version": "4.4.0",
+            "version": "4.4.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kirschbaum-development/eloquent-power-joins.git",
-                "reference": "b5dd5b77d5f582f8ff2cfa73967a1dd4a25adb8e"
+                "reference": "97a26f306ada019b1f41d89ede48337318e0de7f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kirschbaum-development/eloquent-power-joins/zipball/b5dd5b77d5f582f8ff2cfa73967a1dd4a25adb8e",
-                "reference": "b5dd5b77d5f582f8ff2cfa73967a1dd4a25adb8e",
+                "url": "https://api.github.com/repos/kirschbaum-development/eloquent-power-joins/zipball/97a26f306ada019b1f41d89ede48337318e0de7f",
+                "reference": "97a26f306ada019b1f41d89ede48337318e0de7f",
                 "shasum": ""
             },
             "require": {
@@ -2884,10 +2884,10 @@
             ],
             "support": {
                 "issues": "https://github.com/kirschbaum-development/eloquent-power-joins/issues",
-                "source": "https://github.com/kirschbaum-development/eloquent-power-joins/tree/4.4.0"
+                "source": "https://github.com/kirschbaum-development/eloquent-power-joins/tree/4.4.1"
             },
-            "time": "2026-12-23T13:13:32+00:00",
-            "published-time": "2026-12-23T13:18:01+00:00"
+            "time": "2026-12-24T11:40:18+00:00",
+            "published-time": "2026-12-24T11:44:02+00:00"
         },
         {
             "name": "laravel/framework",
@@ -3554,16 +3554,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.11.2",
+            "version": "2.11.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "e1721303431039810a04f0adab57fa1f84524bd7"
+                "reference": "40183ae4b7f5c89f504adce530d2f3925faff961"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/e1721303431039810a04f0adab57fa1f84524bd7",
-                "reference": "e1721303431039810a04f0adab57fa1f84524bd7",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/40183ae4b7f5c89f504adce530d2f3925faff961",
+                "reference": "40183ae4b7f5c89f504adce530d2f3925faff961",
                 "shasum": ""
             },
             "require": {
@@ -3653,8 +3653,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-23T22:35:43+00:00",
-            "published-time": "2026-12-23T22:37:23+00:00"
+            "time": "2026-12-24T17:52:04+00:00",
+            "published-time": "2026-12-24T17:59:10+00:00"
         },
         {
             "name": "league/config",
@@ -5081,16 +5081,16 @@
         },
         {
             "name": "openspout/openspout",
-            "version": "v4.33.0",
+            "version": "v4.33.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/openspout/openspout.git",
-                "reference": "8ddddbb3ece300a84bb13205e40686b78c39fde7"
+                "reference": "82f741346e740301c5fcacb330ca5b8bb70e6243"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/openspout/openspout/zipball/8ddddbb3ece300a84bb13205e40686b78c39fde7",
-                "reference": "8ddddbb3ece300a84bb13205e40686b78c39fde7",
+                "url": "https://api.github.com/repos/openspout/openspout/zipball/82f741346e740301c5fcacb330ca5b8bb70e6243",
+                "reference": "82f741346e740301c5fcacb330ca5b8bb70e6243",
                 "shasum": ""
             },
             "require": {
@@ -5158,7 +5158,7 @@
             ],
             "support": {
                 "issues": "https://github.com/openspout/openspout/issues",
-                "source": "https://github.com/openspout/openspout/tree/v4.33.0"
+                "source": "https://github.com/openspout/openspout/tree/v4.33.1"
             },
             "funding": [
                 {
@@ -5170,8 +5170,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-19T13:20:45+00:00",
-            "published-time": "2026-11-19T13:21:34+00:00"
+            "time": "2026-12-24T14:04:42+00:00",
+            "published-time": "2026-12-24T14:40:19+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
@@ -6886,16 +6886,16 @@
         },
         {
             "name": "spatie/laravel-settings",
-            "version": "3.10.5",
+            "version": "3.10.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/laravel-settings.git",
-                "reference": "a717fc28611c731defe2e0a32f4144966e7f7197"
+                "reference": "b4f5516a3234db36afde97f28257b21797f75739"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/laravel-settings/zipball/a717fc28611c731defe2e0a32f4144966e7f7197",
-                "reference": "a717fc28611c731defe2e0a32f4144966e7f7197",
+                "url": "https://api.github.com/repos/spatie/laravel-settings/zipball/b4f5516a3234db36afde97f28257b21797f75739",
+                "reference": "b4f5516a3234db36afde97f28257b21797f75739",
                 "shasum": ""
             },
             "require": {
@@ -6955,7 +6955,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/laravel-settings/issues",
-                "source": "https://github.com/spatie/laravel-settings/tree/3.10.5"
+                "source": "https://github.com/spatie/laravel-settings/tree/3.10.6"
             },
             "funding": [
                 {
@@ -6967,8 +6967,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-24T10:24:53+00:00",
-            "published-time": "2026-12-24T10:28:32+00:00"
+            "time": "2026-12-24T12:43:59+00:00",
+            "published-time": "2026-12-24T12:44:15+00:00"
         },
         {
             "name": "spatie/laravel-webhook-server",
