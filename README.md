@@ -243,6 +243,14 @@ identifient les versions utilisées pour construire l'image. Les mises à jour
 amont sont validées automatiquement avant l'enregistrement de nouveaux locks.
 La mise à jour d'une instance reste une opération explicite, décrite ci-dessus.
 
+Le suivi des versions est partagé, sans doublon entre les deux outils :
+
+- les actions GitHub sont mises à jour par Dependabot
+  ([`.github/dependabot.yml`](.github/dependabot.yml)) ;
+- les sources de Cachet, les locks Composer et les digests des images de base
+  le sont par le workflow [`image.yml`](.github/workflows/image.yml), dont les
+  builds signalent aussi les avis `composer audit` et Trivy, à titre informatif.
+
 Pour modifier la recette, lancer les tests ou comprendre les contrôles CI,
 consultez le [guide de contribution](CONTRIBUTING.md).
 
