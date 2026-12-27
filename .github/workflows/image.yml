@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
   schedule:
     - cron: '17 */2 * * *'
     # The resolve step matches this exact expression to refresh Composer dependencies daily.
@@ -25,15 +24,20 @@ env:
   PRIVATE_IMAGE: ghcr.io/williamboglietti/status-v3
 
 # Source resolution, tests and lock recording form one transaction.
+# A pull request records nothing: its own group keeps a scheduled run from cancelling it.
 concurrency:
-  group: recipe-validation
-  cancel-in-progress: false
+  group: recipe-validation${{ github.event_name == 'pull_request' && format('-pr-{0}', github.event.pull_request.number) || '' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 defaults:
   run:
     shell: bash
 
 jobs:
+  source-checks:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/checks.yml
+
   resolve:
     if: >-
       github.repository == 'williamboglietti/status-v3' &&
@@ -526,3 +530,15 @@ jobs:
       - name: Remove private registry credentials
         if: always()
         run: docker logout ghcr.io || true
+
+  ci-complete:
+    # The only check to require on main: it sums up both pull request workflows.
+    name: CI complete
+    needs: [source-checks, resolve, build-test]
+    if: always() && github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Refuse a failed or cancelled job
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
