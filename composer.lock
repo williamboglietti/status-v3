@@ -510,12 +510,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/cachethq/core.git",
-                "reference": "b330592b7ec95600884db306617d736d268a14ae"
+                "reference": "2aa50c415f79f5461896e423eca59d0725e00925"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cachethq/core/zipball/b330592b7ec95600884db306617d736d268a14ae",
-                "reference": "b330592b7ec95600884db306617d736d268a14ae",
+                "url": "https://api.github.com/repos/cachethq/core/zipball/2aa50c415f79f5461896e423eca59d0725e00925",
+                "reference": "2aa50c415f79f5461896e423eca59d0725e00925",
                 "shasum": ""
             },
             "require": {
@@ -597,8 +597,8 @@
                 "issues": "https://github.com/cachethq/core/issues",
                 "source": "https://github.com/cachethq/core"
             },
-            "time": "2026-12-27T14:21:18+00:00",
-            "published-time": "2026-12-27T14:21:23+00:00"
+            "time": "2026-12-27T23:51:46+00:00",
+            "published-time": "2026-12-27T23:51:51+00:00"
         },
         {
             "name": "carbonphp/carbon-doctrine-types",
@@ -10479,16 +10479,16 @@
         },
         {
             "name": "voku/portable-ascii",
-            "version": "2.1.1",
+            "version": "2.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/voku/portable-ascii.git",
-                "reference": "8e1051fe39379367aecf014f41744ce7539a856f"
+                "reference": "50c513ec5ab7a47b81b6fce04a61eba791f37f55"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/voku/portable-ascii/zipball/8e1051fe39379367aecf014f41744ce7539a856f",
-                "reference": "8e1051fe39379367aecf014f41744ce7539a856f",
+                "url": "https://api.github.com/repos/voku/portable-ascii/zipball/50c513ec5ab7a47b81b6fce04a61eba791f37f55",
+                "reference": "50c513ec5ab7a47b81b6fce04a61eba791f37f55",
                 "shasum": ""
             },
             "require": {
@@ -10525,7 +10525,7 @@
             ],
             "support": {
                 "issues": "https://github.com/voku/portable-ascii/issues",
-                "source": "https://github.com/voku/portable-ascii/tree/2.1.1"
+                "source": "https://github.com/voku/portable-ascii/tree/2.1.2"
             },
             "funding": [
                 {
@@ -10549,8 +10549,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-04-26T05:33:54+00:00",
-            "published-time": "2026-04-26T05:43:38+00:00"
+            "time": "2026-12-27T14:30:30+00:00",
+            "published-time": "2026-12-27T15:45:28+00:00"
         },
         {
             "name": "webmozart/assert",
