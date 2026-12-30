@@ -4,14 +4,14 @@
     "commit": "b17f4ef77a57b8b785b2359a07a8bb41f1e82b0e",
     "repository": "cachethq/cachet"
   },
-  "composer_lock_sha256": "6b2190f046c1e424c7fc98a98ce8b39947b9523a215a244855437c05737400af",
+  "composer_lock_sha256": "9712b370fe7bff7abebb978ba7aea5a94135bf8f28b11380e3a7ef8f74de1909",
   "core": {
     "branch": "main",
     "commit": "57a02da927d0f46100f5818b4618de3c4e8377f3",
     "repository": "cachethq/core"
   },
-  "dependency_checked_on": "2026-12-29",
-  "fingerprint": "ae6b3d8fb490dd85c56d06ab71cd0d47f3c4d1fb1d96187269f6cb2cf48fe952",
+  "dependency_checked_on": "2026-12-30",
+  "fingerprint": "86e7d3b88c4101069b8cd01a2ab5b18ddb0843adeaa4b4d8db4ce3104197f0db",
   "images": {
     "composer": {
       "digest": "sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e",
