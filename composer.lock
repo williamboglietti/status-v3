@@ -510,12 +510,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/cachethq/core.git",
-                "reference": "ad77f15d08eea6c74c37233634aafa8dee60728a"
+                "reference": "696a85c147013ab4157de655edbf711fb70bf9ed"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cachethq/core/zipball/ad77f15d08eea6c74c37233634aafa8dee60728a",
-                "reference": "ad77f15d08eea6c74c37233634aafa8dee60728a",
+                "url": "https://api.github.com/repos/cachethq/core/zipball/696a85c147013ab4157de655edbf711fb70bf9ed",
+                "reference": "696a85c147013ab4157de655edbf711fb70bf9ed",
                 "shasum": ""
             },
             "require": {
@@ -597,8 +597,8 @@
                 "issues": "https://github.com/cachethq/core/issues",
                 "source": "https://github.com/cachethq/core"
             },
-            "time": "2026-12-30T22:40:48+00:00",
-            "published-time": "2026-12-30T22:40:53+00:00"
+            "time": "2027-01-01T14:00:27+00:00",
+            "published-time": "2027-01-01T14:00:32+00:00"
         },
         {
             "name": "carbonphp/carbon-doctrine-types",
